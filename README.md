@@ -4,17 +4,46 @@ A full-stack Customer Relationship Management (CRM) application built using Java
 
 Manage customers, leads, sales pipelines, follow-ups, and business activities through a centralized dashboard.
 
-Live Demo: https://clientflow-crm-1071.onrender.com
+Live Demo: https://clientflow-crm-1071.onrender.com/login
 
 GitHub Repository: https://github.com/sunny-kumar12/clientflow-crm
 
 ## Live Demo
 
-- Application: https://clientflow-crm-1071.onrender.com
+- Application: https://clientflow-crm-1071.onrender.com/login
 - Hosting: Render
 - Database: TiDB Cloud
 
 Note: The application uses Render's free hosting plan. The service may sleep after inactivity, so the first request can take some time to load.
+
+## Demo Login Credentials
+
+Recruiters and visitors can use the following demo accounts to explore the application and test role-based functionality.
+
+| Role | Username | Password |
+|---|---|---|
+| Admin | admin | admin |
+| Sales | sales | sales |
+
+### Admin Account
+- Access the CRM dashboard.
+- Manage customer records.
+- Create and manage leads.
+- Access administrative operations.
+- Archive customers and leads where permitted.
+- Explore Admin-specific permissions.
+
+### Sales Account
+- Access the CRM dashboard.
+- View and manage customer information.
+- Create and manage leads.
+- Update lead stages.
+- Explore the sales pipeline.
+- Test Sales-specific permissions.
+
+**Login URL:** https://clientflow-crm-1071.onrender.com/login
+
+Note: These are public demo credentials intended only for project evaluation. Please do not use demo accounts for real or sensitive business data.
 
 ## Features
 
@@ -47,7 +76,7 @@ Note: The application uses Render's free hosting plan. The service may sleep aft
 ### Authentication and Authorization
 - Secure login using Spring Security.
 - Role-based access control.
-- Admin and Sales user roles.
+- Separate Admin and Sales user roles.
 - Password encryption using BCrypt.
 - Restricted administrative operations.
 
@@ -209,6 +238,7 @@ Make sure your MySQL database is running and the database connection settings ar
 - Configure database credentials using environment variables.
 - Use strong passwords for Admin and Sales accounts.
 - Production database access should use encrypted connections.
+- Public demo credentials must only be used for evaluation.
 
 ## Future Improvements
 
