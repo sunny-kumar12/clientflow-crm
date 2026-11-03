@@ -1,5 +1,5 @@
-services:
 
+services:
   mysql:
     image: mysql:8.0
     container_name: clientflow-mysql
@@ -20,20 +20,16 @@ services:
     healthcheck:
       test:
         [
-          "CMD",
-          "mysqladmin",
-          "ping",
-          "-h",
-          "localhost",
-          "-u",
-          "root",
-          "-p${MYSQL_ROOT_PASSWORD}"
+          "CMD-SHELL",
+          "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\" || exit 1"
         ]
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 30s
 
   app:
+    build: .
     image: clientflow-crm:latest
     container_name: clientflow-app
     restart: unless-stopped

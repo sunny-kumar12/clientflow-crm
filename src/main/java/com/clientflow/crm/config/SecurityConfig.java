@@ -1,4 +1,3 @@
-
 package com.clientflow.crm.config;
 
 import org.springframework.context.annotation.Bean;
@@ -23,6 +22,8 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(auth -> auth
+
+                        // Public resources
                         .requestMatchers(
                                 "/login",
                                 "/css/**",
@@ -31,47 +32,72 @@ public class SecurityConfig {
                                 "/favicon.ico"
                         ).permitAll()
 
-                        // Only Admin may archive customers.
+                        // Only ADMIN can archive customers
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/customers/*/archive"
                         ).hasRole("ADMIN")
 
-                        // Both authenticated roles can use the CRM.
+                        // Only ADMIN can archive leads
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/leads/*/archive"
+                        ).hasRole("ADMIN")
+
+                        // Dashboard and customer management
                         .requestMatchers(
                                 "/dashboard",
                                 "/customers",
                                 "/customers/**"
                         ).hasAnyRole("ADMIN", "SALES")
 
+                        // Lead management
                         .requestMatchers(
-                                org.springframework.http.HttpMethod.POST,
-                                "/leads/*/archive"
-                        ).hasRole("ADMIN")
-
-                        .requestMatchers("/settings", "/settings/**")
-                        .hasAnyRole("ADMIN", "SALES")
-
-                        .requestMatchers("/leads", "/leads/**")
-                        .hasAnyRole("ADMIN", "SALES")
-
-
-                        .requestMatchers("/pipeline")
-                        .hasAnyRole("ADMIN", "SALES")
-
-                        .requestMatchers(
-                                org.springframework.http.HttpMethod.POST,
-                                "/pipeline/*/status"
+                                "/leads",
+                                "/leads/**"
                         ).hasAnyRole("ADMIN", "SALES")
 
+                        // Sales pipeline
+                        .requestMatchers(
+                                "/pipeline",
+                                "/pipeline/**"
+                        ).hasAnyRole("ADMIN", "SALES")
+
+                        // Interactions
+                        .requestMatchers(
+                                "/interactions",
+                                "/interactions/**"
+                        ).hasAnyRole("ADMIN", "SALES")
+
+                        // Follow-up tasks
+                        .requestMatchers(
+                                "/tasks",
+                                "/tasks/**"
+                        ).hasAnyRole("ADMIN", "SALES")
+
+                        // Reports
+                        .requestMatchers(
+                                "/reports",
+                                "/reports/**"
+                        ).hasAnyRole("ADMIN", "SALES")
+
+                        // Settings
+                        .requestMatchers(
+                                "/settings",
+                                "/settings/**"
+                        ).hasAnyRole("ADMIN", "SALES")
+
+                        // All other routes require authentication
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/dashboard", true)
                         .failureUrl("/login?error")
                         .permitAll()
                 )
+
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login?logout")
                         .permitAll()
