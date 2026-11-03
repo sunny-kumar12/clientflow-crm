@@ -1,102 +1,42 @@
 # ClientFlow CRM
 
-ClientFlow CRM is a web-based Customer Relationship Management application built with Java and Spring Boot. It provides a centralized system for managing customers, leads, sales pipeline stages, interactions, follow-up tasks, reports, and application settings.
+A full-stack Customer Relationship Management (CRM) application built using Java, Spring Boot, Thymeleaf, Spring Security, Hibernate, and MySQL.
+
+Manage customers, leads, sales pipelines, follow-ups, and business activities through a centralized dashboard.
+
+Live Demo: https://clientflow-crm-1071.onrender.com
+
+GitHub Repository: https://github.com/sunny-kumar12/clientflow-crm
+
+## Live Demo
+
+- Application: https://clientflow-crm-1071.onrender.com
+- Hosting: Render
+- Database: TiDB Cloud
+
+Note: The application uses Render's free hosting plan. The service may sleep after inactivity, so the first request can take some time to load.
 
 ## Features
 
-- User authentication with Spring Security
-- Role-based authorization
-- Admin and Sales roles
-- Customer management
-- Lead management
-- Sales pipeline management
-- Lead stage updates
-- Customer and lead archiving
-- Customer interactions
-- Follow-up task management
-- Dashboard with CRM statistics
-- Reports
-- Application settings
-- MySQL database persistence
-- Thymeleaf-based web interface
-- Docker and Docker Compose support
-
-## Technology Stack
-
-### Backend
-- Java 17
-- Spring Boot 4.1.1
-- Spring MVC
-- Spring Data JPA
-- Hibernate
-- Spring Security
-- Maven
-
-### Frontend
-- Thymeleaf
-- HTML
-- CSS
-- JavaScript
-- Bootstrap Icons
-
-### Database
-- MySQL 8.0
-
-### DevOps
-- Docker
-- Docker Compose
-- Git
-- GitHub
-
-## Architecture
-
-The application follows a layered Spring Boot architecture:
-
-```text
-Browser
-   |
-   v
-Controller
-   |
-   v
-Service
-   |
-   v
-Repository
-   |
-   v
-MySQL
-```
-
-The main layers are:
-
-- **Controller** — handles HTTP requests and application navigation
-- **Service** — contains business logic
-- **Repository** — handles database access using Spring Data JPA
-- **Entity** — represents persistent database models
-- **DTO** — handles form data between the web layer and application
-- **Thymeleaf Templates** — provides the server-side web interface
-
-## Main Modules
-
 ### Dashboard
-Provides an overview of CRM activity including customer and lead statistics.
+- Overview of customers and leads.
+- Real-time statistics from the database.
+- Recent customer activity.
+- Centralized navigation.
 
-### Customers
-Allows users to:
+### Customer Management
+- Add, view, and edit customers.
+- Search and paginate customer records.
+- Manage customer information and status.
+- Archive customers with Admin permissions.
 
-- View customers
-- Add customers
-- Edit customers
-- Search customers
-- Manage customer status
-- Archive customers
+### Lead Management
+- Create and manage sales leads.
+- Update lead information and stages.
+- Track estimated lead values.
+- Organize leads through a sales pipeline.
 
-Customer archiving is restricted to the Admin role.
-
-### Leads & Sales
-Provides lead management with stages such as:
-
+### Sales Pipeline
 - New
 - Contacted
 - Qualified
@@ -104,218 +44,190 @@ Provides lead management with stages such as:
 - Won
 - Lost
 
-### Sales Pipeline
-Provides a visual pipeline for tracking leads through different sales stages.
+### Authentication and Authorization
+- Secure login using Spring Security.
+- Role-based access control.
+- Admin and Sales user roles.
+- Password encryption using BCrypt.
+- Restricted administrative operations.
 
-Both Admin and Sales users can update pipeline stages.
+### Additional Modules
+- Customer interactions.
+- Follow-up tasks.
+- Reports.
+- Application settings.
 
-### Interactions
-Stores and manages customer/lead interactions.
+## Technology Stack
 
-### Follow-up Tasks
-Provides task management for CRM follow-ups.
+| Category | Technologies |
+|---|---|
+| Backend | Java 17, Spring Boot |
+| Frontend | Thymeleaf, HTML, CSS, JavaScript |
+| Security | Spring Security, BCrypt |
+| ORM | Hibernate, Spring Data JPA |
+| Database | MySQL 8, TiDB Cloud |
+| Build Tool | Maven |
+| Containerization | Docker, Docker Compose |
+| Deployment | Render |
+| Version Control | Git, GitHub |
 
-### Reports
-Provides CRM reporting and business information.
+## Application Architecture
 
-### Settings
-Provides application-level settings and configuration functionality.
+The application follows a layered Spring MVC architecture.
 
-## Authentication and Authorization
+    Browser
+       |
+       v
+    Thymeleaf Frontend
+       |
+       v
+    Spring MVC Controllers
+       |
+       v
+    Service Layer
+       |
+       v
+    Repository Layer
+       |
+       v
+    Hibernate / Spring Data JPA
+       |
+       v
+    MySQL / TiDB Cloud
 
-ClientFlow CRM uses Spring Security for authentication and authorization.
+## Main Modules
 
-Supported roles:
+| Module | Description |
+|---|---|
+| Dashboard | Displays CRM statistics and recent records |
+| Customers | Customer creation, editing, searching, and management |
+| Leads | Lead creation and management |
+| Sales Pipeline | Tracks leads through different sales stages |
+| Interactions | Records customer interactions |
+| Follow-up Tasks | Manages upcoming follow-ups |
+| Reports | Provides business insights |
+| Settings | Application configuration |
 
-- `ADMIN`
-- `SALES`
+## User Roles
 
-Roles are stored in the database without the `ROLE_` prefix. Spring Security adds the required prefix internally.
+### Admin
+- Access the dashboard.
+- Manage customers and leads.
+- Archive customers and leads.
+- Access administrative operations.
 
-Example:
-
-```text
-ADMIN
-SALES
-```
-
-The application uses BCrypt password hashing for stored passwords.
+### Sales
+- Access the dashboard.
+- Manage customer and lead information.
+- Update lead stages.
+- Work with sales pipeline records.
+- Perform permitted sales operations.
 
 ## Database
 
-The application uses MySQL.
+The application uses a relational database.
 
-Main database tables include:
+Main tables include:
+- customers
+- leads
+- app_users
 
-```text
-app_users
-customers
-leads
-interactions
-tasks
-```
+Hibernate handles entity persistence through Spring Data JPA.
 
-For local development, MySQL can run through Docker Compose.
+## Cloud Deployment Architecture
 
-## Running with Docker
+    GitHub Repository
+           |
+           v
+    Render Cloud Hosting
+           |
+           v
+    Spring Boot Application
+           |
+           v
+    TiDB Cloud Database
 
-Build the application image:
+The application is deployed using Docker on Render and connects to a cloud-hosted TiDB database.
 
-```bash
-docker build -t clientflow-crm .
-```
+## Run Locally
 
-Start the application and MySQL:
+### Prerequisites
 
-```bash
-docker compose up -d
-```
+Install the following:
+- Java 17 or later
+- Maven
+- Docker Desktop
+- Git
 
-Check running containers:
+### 1. Clone the Repository
 
-```bash
-docker compose ps
-```
+    git clone https://github.com/sunny-kumar12/clientflow-crm.git
 
-View application logs:
+### 2. Navigate to the Project Directory
 
-```bash
-docker compose logs app --tail=100
-```
+    cd clientflow-crm
 
-The application is available at:
+### 3. Configure Environment Variables
 
-```text
-http://localhost:8080
-```
+Copy the example environment file.
 
-MySQL is exposed locally on:
+Windows PowerShell:
 
-```text
-localhost:3307
-```
+    Copy-Item .env.example .env
 
-The application connects to MySQL through the Docker Compose service name:
+Update the .env file with your local database and application configuration.
 
-```text
-jdbc:mysql://mysql:3306/clientflow_crm
-```
+### 4. Start the Application Using Docker
 
-## Docker Architecture
+    docker compose up -d --build
 
-```text
-                    Client Browser
-                         |
-                         | :8080
-                         v
-                +-------------------+
-                |  Spring Boot App  |
-                |  clientflow-app   |
-                +---------+---------+
-                          |
-                          | JDBC
-                          v
-                +-------------------+
-                |     MySQL 8.0     |
-                |  clientflow-mysql |
-                +-------------------+
-                          |
-                          v
-                clientflow_mysql_data
-                     Docker Volume
-```
+### 5. Access the Application
 
-## Project Structure
+Open your browser:
 
-```text
-clientflow-crm/
-├── src/
-│   ├── main/
-│   │   ├── java/com/clientflow/crm/
-│   │   │   ├── config/
-│   │   │   ├── controller/
-│   │   │   ├── dto/
-│   │   │   ├── entity/
-│   │   │   ├── repository/
-│   │   │   └── service/
-│   │   └── resources/
-│   │       ├── static/
-│   │       ├── templates/
-│   │       └── application.properties
-│   └── test/
-├── Dockerfile
-├── docker-compose.yml
-├── .env.example
-├── .gitignore
-├── pom.xml
-├── mvnw
-└── README.md
-```
+    http://localhost:8080/login
 
-## Security
+The local MySQL database is available on port 3307 when using the provided Docker Compose configuration.
 
-Sensitive configuration should be supplied through environment variables rather than committed directly to GitHub.
+## Run Without Docker
 
-The project includes:
+You can also run the application using Maven.
 
-```text
-.env.example
-```
+### 1. Build the Project
 
-as a template for required environment variables.
+    mvn clean install
 
-Actual `.env` files and sensitive credentials should not be committed to the repository.
+### 2. Start the Application
 
-## Development
+    mvn spring-boot:run
 
-Clone the repository:
+Make sure your MySQL database is running and the database connection settings are configured correctly.
 
-```bash
-git clone https://github.com/sunny-kumar12/clientflow-crm.git
-```
+## Security Notes
 
-Enter the project:
+- Do not commit .env files or production credentials to GitHub.
+- Configure database credentials using environment variables.
+- Use strong passwords for Admin and Sales accounts.
+- Production database access should use encrypted connections.
 
-```bash
-cd clientflow-crm
-```
+## Future Improvements
 
-Build the Docker image:
-
-```bash
-docker build -t clientflow-crm .
-```
-
-Start the application:
-
-```bash
-docker compose up -d
-```
-
-## Future Deployment
-
-The project is containerized and can be deployed to a cloud environment using Docker.
-
-Possible production architecture:
-
-```text
-GitHub
-   |
-   v
-Docker Image
-   |
-   v
-Cloud Server
-   |
-   +---- Spring Boot Container
-   |
-   +---- MySQL Database
-```
+- REST API integration.
+- Advanced reporting and analytics.
+- Email notifications and reminders.
+- Customer activity timeline.
+- Dashboard charts and visualizations.
+- Automated testing.
+- Improved mobile responsiveness.
 
 ## Author
 
-**Sunny Kumar**
+Sunny Kumar
 
-B.Tech – Computer Science & Engineering
+B.Tech – Computer Science and Engineering
 
 GitHub: https://github.com/sunny-kumar12
+
+---
+
+If you find this project useful, consider giving it a star on GitHub!
