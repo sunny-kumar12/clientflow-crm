@@ -91,8 +91,10 @@ public class LeadController {
         form.setCompany(lead.getCompany());
         form.setEmail(lead.getEmail());
         form.setPhone(lead.getPhone());
+        form.setSource(lead.getSource());
         form.setStatus(lead.getStatus());
         form.setEstimatedValue(lead.getEstimatedValue());
+        form.setNotes(lead.getNotes());
 
         model.addAttribute("leadForm", form);
         model.addAttribute("statuses", LeadStatus.values());

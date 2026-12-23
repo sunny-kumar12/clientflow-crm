@@ -51,6 +51,9 @@ public interface CustomerRepository
             java.time.LocalDateTime start);
 
     java.util.List<Customer>
+    findAllByArchivedFalseOrderByCreatedAtDesc();
+
+    java.util.List<Customer>
     findTop5ByArchivedFalseOrderByCreatedAtDesc();
 
 

@@ -46,12 +46,14 @@ public class BootstrapUsers {
             return;
         }
 
-        if (repository.existsByUsernameIgnoreCase(username)) {
+        String normalizedUsername = username.trim();
+
+        if (repository.existsByUsernameIgnoreCase(normalizedUsername)) {
             return;
         }
 
         AppUser account = new AppUser(
-                username.trim(),
+                normalizedUsername,
                 passwordEncoder.encode(password),
                 role
         );

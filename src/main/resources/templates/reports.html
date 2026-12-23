@@ -328,13 +328,9 @@
 
 <!-- Live chart data from Thymeleaf -->
 <script th:inline="javascript">
-    const stageLabels = [
-        /*[[${report.statusCounts().keySet().![name()]}]]*/
-    ];
+    const stageLabels = /*[[${report.statusCounts().keySet().![name()]}]]*/ [];
 
-    const stageCounts = [
-        /*[[${report.statusCounts().values()}]]*/
-    ];
+    const stageCounts = /*[[${report.statusCounts().values()}]]*/ [];
 
     const chartCanvas = document.getElementById('leadStatusChart');
 

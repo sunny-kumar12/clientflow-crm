@@ -36,4 +36,20 @@ public interface LeadRepository extends JpaRepository<Lead, Long> {
 
     java.util.List<Lead> findAllByArchivedFalseOrderByCreatedAtDesc();
 
+    @Query("""
+        SELECT l.status AS status,
+               COUNT(l) AS count,
+               COALESCE(SUM(l.estimatedValue), 0) AS totalValue
+        FROM Lead l
+        WHERE l.archived = false
+        GROUP BY l.status
+        """)
+    java.util.List<StatusSummary> summarizeByStatus();
+
+    interface StatusSummary {
+        LeadStatus getStatus();
+        long getCount();
+        java.math.BigDecimal getTotalValue();
+    }
+
 }
