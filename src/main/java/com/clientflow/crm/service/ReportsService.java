@@ -1,7 +1,6 @@
 
 package com.clientflow.crm.service;
 
-import com.clientflow.crm.entity.Lead;
 import com.clientflow.crm.entity.Lead.LeadStatus;
 import com.clientflow.crm.repository.LeadRepository;
 import org.springframework.stereotype.Service;
@@ -9,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
 
 @Service
@@ -24,11 +22,6 @@ public class ReportsService {
     @Transactional(readOnly = true)
     public ReportData getReportData() {
 
-        List<Lead> activeLeads = leadRepository.findAll()
-                .stream()
-                .filter(lead -> !lead.isArchived())
-                .toList();
-
         Map<LeadStatus, Long> statusCounts =
                 new EnumMap<>(LeadStatus.class);
 
@@ -36,32 +29,37 @@ public class ReportsService {
                 new EnumMap<>(LeadStatus.class);
 
         for (LeadStatus status : LeadStatus.values()) {
-
-            List<Lead> stageLeads = activeLeads.stream()
-                    .filter(lead -> lead.getStatus() == status)
-                    .toList();
-
-            BigDecimal stageValue = stageLeads.stream()
-                    .map(Lead::getEstimatedValue)
-                    .filter(value -> value != null)
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-
-            statusCounts.put(status, (long) stageLeads.size());
-            statusValues.put(status, stageValue);
+            statusCounts.put(status, 0L);
+            statusValues.put(status, BigDecimal.ZERO);
         }
 
-        long totalLeads = activeLeads.size();
+        for (LeadRepository.StatusSummary summary : leadRepository.summarizeByStatus()) {
+            LeadStatus status = summary.getStatus();
+            if (status == null) {
+                continue;
+            }
+            statusCounts.put(status, summary.getCount());
+            statusValues.put(
+                    status,
+                    summary.getTotalValue() == null
+                            ? BigDecimal.ZERO
+                            : summary.getTotalValue()
+            );
+        }
+
+        long totalLeads = 0L;
+        BigDecimal openPipelineValue = BigDecimal.ZERO;
+
+        for (LeadStatus status : LeadStatus.values()) {
+            totalLeads += statusCounts.get(status);
+            if (status != LeadStatus.WON && status != LeadStatus.LOST) {
+                openPipelineValue = openPipelineValue.add(statusValues.get(status));
+            }
+        }
 
         long wonDeals = statusCounts.get(LeadStatus.WON);
         long lostDeals = statusCounts.get(LeadStatus.LOST);
         long closedDeals = wonDeals + lostDeals;
-
-        BigDecimal openPipelineValue = activeLeads.stream()
-                .filter(lead -> lead.getStatus() != LeadStatus.WON)
-                .filter(lead -> lead.getStatus() != LeadStatus.LOST)
-                .map(Lead::getEstimatedValue)
-                .filter(value -> value != null)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         BigDecimal wonValue = statusValues.get(LeadStatus.WON);
 

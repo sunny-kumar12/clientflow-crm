@@ -40,10 +40,7 @@ public class LeadService {
 
     @Transactional(readOnly = true)
     public List<Lead> findAll() {
-        return leadRepository.findAll()
-                .stream()
-                .filter(lead -> !lead.isArchived())
-                .toList();
+        return leadRepository.findAllByArchivedFalseOrderByCreatedAtDesc();
     }
 
     @Transactional(readOnly = true)
@@ -70,6 +67,15 @@ public class LeadService {
         Lead lead = getById(id);
 
         copyForm(form, lead);
+
+        return leadRepository.save(lead);
+    }
+
+    @Transactional
+    public Lead updateStatus(Long id, LeadStatus status) {
+        Lead lead = getById(id);
+
+        lead.setStatus(status);
 
         return leadRepository.save(lead);
     }

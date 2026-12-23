@@ -44,10 +44,7 @@ public class CustomerService {
 
     @Transactional(readOnly = true)
     public List<Customer> findAll() {
-        return customerRepository.findAll()
-                .stream()
-                .filter(customer -> !customer.isArchived())
-                .toList();
+        return customerRepository.findAllByArchivedFalseOrderByCreatedAtDesc();
     }
 
     @Transactional(readOnly = true)

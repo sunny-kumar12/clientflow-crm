@@ -23,10 +23,7 @@ public class PipelineService {
     @Transactional(readOnly = true)
     public PipelineData getPipelineData() {
 
-        List<Lead> activeLeads = leadRepository.findAll()
-                .stream()
-                .filter(lead -> !lead.isArchived())
-                .toList();
+        List<Lead> activeLeads = leadRepository.findAllByArchivedFalseOrderByCreatedAtDesc();
 
         Map<LeadStatus, Long> counts =
                 new EnumMap<>(LeadStatus.class);
